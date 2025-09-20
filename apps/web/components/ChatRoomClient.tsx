@@ -18,18 +18,22 @@ export function ChatRoomClient({
                 type:"join_room",
                 roomId:id
             }));
-            socket.onmessage=(event)=>{
+            const handleMessage=(event:MessageEvent)=>{
                 const parsedData=JSON.parse(event.data)
                 if(parsedData.type==="chat"){
-                    setchats(c=>[...c,parsedData.message])
+                    setchats(c=>[...c,{message:parsedData.message}])
                 }
             }
+            socket.addEventListener("message",handleMessage);
+            return ()=>{
+                socket.removeEventListener("message",handleMessage);
+            };
         }
     },[socket,loading,id])
 
     return (
         <div>
-        {messages.map(m=><div>{m.message}</div>)}
+        {chats.map(m=><div>{m.message}</div>)}
 
         <input type="text" placeholder="Type message" value={currentMessage} onChange={e=>{
             setCurrentMessage(e.target.value);

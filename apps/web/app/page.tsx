@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import styles from "./page.module.css";
 import { useRouter } from "next/navigation";
+import { BACKEND_URL } from "./config";
 
 export default function Home() {
   const [roomId, setRoomId] = useState("");
